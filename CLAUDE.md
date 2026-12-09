@@ -16,12 +16,12 @@ A mobile-first daily task tracker (installable web app / PWA). The owner uses it
 - Last backup time: `localStorage` key `dailyTasks.lastBackup`.
 - Dates are local dates built with `key(new Date())` — never `toISOString()` (UTC shifts the day in Australia).
 - Views: **Dashboard is the first/default page**; Tasks view is `#tasks`.
-- Features to keep working: add/edit/delete with undo; daily repeats; move a task to another day and time (`openMove`/`moveTask`); "move unfinished to today"; filters; dashboard widgets (today ring, streak, 30-day rate, week bars, 5-week activity calendar with date + done/total counts, priorities, habits, coming up); Export & backup (Excel .xlsx, CSV, full JSON backup, restore); 7-day backup reminder.
+- Features to keep working: time-of-day greeting on the Dashboard; swipe right on a task to complete/undo and swipe left for Move/Delete (`toggleTask`, `deleteTask`, pointer handlers); strawberry burst `celebrate()` when a day becomes all done; compact add bar whose options open while adding (`#addBar.open`); add/edit/delete with undo; daily repeats; move a task to another day and time (`openMove`/`moveTask`); "move unfinished to today"; filters; dashboard widgets (today ring, streak, 30-day rate, week bars, 5-week activity calendar with date + done/total counts, priorities, habits, coming up); Export & backup (Excel .xlsx, CSV, full JSON backup, restore); 7-day backup reminder.
 - Saving files uses the iPhone share sheet (`navigator.share` with a File), falling back to a download link.
 - Any text from tasks must be escaped (`esc()`) or set with `textContent` — never inserted as raw HTML.
 
 ## Design
-Strawberry red and white theme. Colours are CSS variables in `:root` (strawberry `#e0244d`, deep berry `#b5103a`, blush `#fff0f3`, ink `#2a0f16`); the red header has a faint seed-dot pattern. Fonts: Space Grotesk (numbers/headings) + Inter. Mobile first: test at 390px wide; respect iPhone safe areas (`env(safe-area-inset-*)`); tap targets ≥ 44px; inputs 16px so iOS doesn't zoom.
+Strawberry red and white theme with an automatic strawberry dark mode (`@media (prefers-color-scheme:dark)` overrides the same variables — use variables like `--surf`, `--track`, `--ink`, never hard-coded light colours, so both modes keep working; test both). Colours are CSS variables in `:root` (strawberry `#e0244d`, deep berry `#b5103a`, blush `#fff0f3`, ink `#2a0f16`); the red header has a faint seed-dot pattern. Fonts: Space Grotesk (numbers/headings) + Inter. Mobile first: test at 390px wide; respect iPhone safe areas (`env(safe-area-inset-*)`); tap targets ≥ 44px; inputs 16px so iOS doesn't zoom.
 
 ## Making an update — every time
 1. Make the change in `index.html` (and other files if needed).
